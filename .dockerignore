@@ -1,0 +1,17 @@
+.git
+.gitignore
+.github
+.env
+.env.*
+.pytest_cache
+.venv
+__pycache__
+build
+graphify-out
+tmp
+dist
+tests
+*.pyc
+*.pyo
+*.pyd
+*.spec

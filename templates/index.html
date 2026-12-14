@@ -1,0 +1,138 @@
+{% macro legal_link(text, key, anchor=None) -%}
+  <a href="{{ url_for('legal_page', _anchor=anchor) }}" data-i18n="{{ key }}" data-legal-link
+    data-fr="{{ url_for('legal_page') }}" data-en="{{ url_for('legal_page', language='en') }}"
+    data-es="{{ url_for('legal_page', language='es') }}">{{ text }}</a>
+{%- endmacro %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Générateur de mot de passe personnalisé | PixelLabo</title>
+    <meta
+      name="description"
+      content="Cr&eacute;ez des mots de passe solides dans votre navigateur : chiffres, minuscules, majuscules, caract&egrave;res sp&eacute;ciaux, longueur et nombre au choix."
+    >
+    <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    {% include 'styles.html' %}
+  </head>
+  <body>
+    {% include 'site_header.html' %}
+
+    <main class="layout home-layout">
+      <section class="panel workspace">
+        <form id="password-form" class="form" novalidate>
+          <p class="hint form-privacy">
+            <span data-i18n="privacy.summary">Les mots de passe sont cr&eacute;&eacute;s dans votre navigateur. Rien n&rsquo;est envoy&eacute; au serveur.</span>
+            {{ legal_link('Confidentialité', 'privacy.link', 'confidentialite') }}
+          </p>
+
+          <fieldset class="content-section">
+            <legend data-i18n="options.legend">Caract&egrave;res</legend>
+
+            <div class="check-list">
+              <label class="checkbox-field">
+                <input type="checkbox" name="set" value="digits" checked>
+                <span data-i18n="options.digits">Avec des chiffres [ 1 2 3 &hellip; ]</span>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" name="set" value="lowercase" checked>
+                <span data-i18n="options.lowercase">Avec des lettres minuscules [ a b c &hellip; ]</span>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" name="set" value="uppercase" checked>
+                <span data-i18n="options.uppercase">Avec des lettres majuscules [ A B C &hellip; ]</span>
+              </label>
+              <label class="checkbox-field">
+                <input type="checkbox" name="set" value="special" aria-controls="specials-block" checked>
+                <span data-i18n="options.specials">Avec des caract&egrave;res sp&eacute;ciaux</span>
+              </label>
+            </div>
+
+            <fieldset id="specials-block" class="specials-block">
+              <legend data-i18n="specials.legend">Caract&egrave;res sp&eacute;ciaux</legend>
+              <p class="hint" data-i18n="specials.hint">D&eacute;cochez les symboles difficiles &agrave; taper sur un t&eacute;l&eacute;phone.</p>
+              <div id="special-grid" class="special-grid">
+                {% for character in special_characters %}
+                  <label class="special-choice">
+                    <input type="checkbox" name="special" value="{{ character }}" checked aria-label="{{ character }}">
+                    <span aria-hidden="true">{{ character }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+              <button id="toggle-specials" class="link-button" type="button" data-i18n="specials.uncheckAll">D&eacute;cocher tous les caract&egrave;res sp&eacute;ciaux</button>
+            </fieldset>
+
+            <label class="checkbox-field">
+              <input id="exclude-similar" name="exclude_similar" type="checkbox">
+              <span data-i18n="options.excludeSimilar">Exclure les caract&egrave;res similaires [ o O 0 1 l I ]</span>
+            </label>
+          </fieldset>
+
+          <div class="option-grid password-counts">
+            <div class="field">
+              <label for="password-length" data-i18n="length.label">Nombre de caract&egrave;res</label>
+              <select id="password-length" name="length">
+                {% for length in lengths %}
+                  <option value="{{ length }}"{% if length == default_length %} selected{% endif %}>{{ length }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="password-count" data-i18n="count.label">Nombre de mots de passe</label>
+              <select id="password-count" name="count">
+                {% for count in counts %}
+                  <option value="{{ count }}"{% if count == 1 %} selected{% endif %}>{{ count }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <p id="form-error" class="field-error" role="alert" hidden></p>
+
+          <noscript>
+            <p class="hint">Ce g&eacute;n&eacute;rateur a besoin de JavaScript. Activez-le dans votre navigateur.</p>
+          </noscript>
+
+          <button id="submit-button" class="button" type="submit" data-i18n="buttons.generate">Cr&eacute;er vos mots de passe</button>
+        </form>
+
+        <div class="result">
+          <div class="result-heading">
+            <h2 id="result-title" class="result-title" tabindex="-1" data-i18n="result.title">Vos mots de passe</h2>
+            <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="result-body">
+            <p id="result-empty" class="result-empty hint" data-i18n="result.empty">Vos mots de passe s&rsquo;afficheront ici.</p>
+            <ul id="password-list" class="password-list" hidden></ul>
+            <div id="copy-preview-field" class="field copy-preview-field" hidden>
+              <label for="copy-preview" data-i18n="result.copyText">Texte &agrave; copier</label>
+              <textarea id="copy-preview" class="copy-preview" rows="3" readonly spellcheck="false"></textarea>
+            </div>
+            <div class="copy-all-row">
+              <button id="copy-all" class="button" type="button" disabled>
+                <svg class="button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2.5"/>
+                  <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+                </svg>
+                <span data-i18n="result.copyAll">Tout copier</span>
+              </button>
+              <span id="copy-all-status" class="copy-confirmation" role="status" aria-live="polite"></span>
+            </div>
+            <p class="hint result-note" data-i18n="result.note">Conservez vos mots de passe dans un gestionnaire de mots de passe.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      {{ legal_link('Mentions légales et confidentialité', 'legal.link') }}
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/language.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/i18n.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/password.js') }}" defer></script>
+  </body>
+</html>

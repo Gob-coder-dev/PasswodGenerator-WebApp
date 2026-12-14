@@ -1,0 +1,162 @@
+.result,
+.result-body {
+  display: grid;
+  gap: 12px;
+}
+
+.result-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-block-size: 32px;
+  gap: 4px 10px;
+}
+
+.result-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.result-title:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.result .status {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.result .status:empty {
+  position: absolute;
+  padding: 0;
+}
+
+.result-empty {
+  display: grid;
+  place-items: center;
+  min-block-size: 132px;
+  padding: 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 18px;
+  background: var(--section);
+  text-align: center;
+}
+
+.password-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.password-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.password-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.copy-button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 12px;
+  min-block-size: 36px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--primary-ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.copy-button .button-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.copy-preview-field {
+  gap: 6px;
+}
+
+.copy-preview {
+  min-height: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow: hidden;
+  resize: vertical;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy-button:hover {
+    background: var(--accent-soft);
+  }
+}
+
+.copy-button[data-copied="true"] {
+  border-color: var(--success);
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.copy-all-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.copy-confirmation {
+  color: var(--success);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.copy-confirmation:empty {
+  display: none;
+}
+
+.copy-confirmation[data-state="error"] {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.result-note {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 420px) {
+  .password-item {
+    flex-wrap: wrap;
+  }
+
+  .copy-button {
+    margin-inline-start: auto;
+  }
+}

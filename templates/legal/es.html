@@ -1,0 +1,34 @@
+{% extends 'legal.html' %}
+{% block heading %}Aviso legal y privacidad{% endblock %}
+{% block description %}Funcionamiento del generador de contraseñas PixelLabo, tratamiento de datos y preferencias del navegador.{% endblock %}
+{% block navigation_label %}Navegación e idiomas{% endblock %}
+{% block back_label %}Volver al generador{% endblock %}
+{% block content %}
+  <h2>Aviso legal</h2>
+  <p>El generador PixelLabo se publica a título no profesional. De conformidad con el artículo 1-1 II de la ley francesa para la confianza en la economía digital (LCEN), el editor ha comunicado sus datos de identificación al proveedor de alojamiento.</p>
+  <p>El sitio está alojado por o2switch, Chemin des Pardiaux, 63000 Clermont-Ferrand, Francia. Para contactar con el proveedor, consulta el <a href="https://www.o2switch.fr/support-hebergeur/">soporte de o2switch</a>.</p>
+
+  <h2 id="confidentialite">Privacidad</h2>
+  <h3>Creación de una contraseña</h3>
+  <p>Las contraseñas se crean directamente en tu navegador. El servidor solo recibe la solicitud de la página: no recibe tus ajustes, ni las opciones marcadas, ni las contraseñas generadas. Ninguna contraseña se transmite, se guarda ni se conserva por la aplicación.</p>
+  <p>Cierra la página cuando termines. La lista solo permanece en pantalla y desaparece al recargar.</p>
+
+  <h3>Registros de alojamiento</h3>
+  <p>o2switch aloja el sitio y procesa las solicitudes técnicas. Los registros de acceso pueden incluir tu dirección IP, la fecha, la dirección solicitada, el estado HTTP, el navegador y la página de referencia, si se transmite. Con la configuración utilizada, los registros sin procesar no se archivan y se eliminan después de que las herramientas del proveedor los procesen.</p>
+  <p>La base jurídica de estos tratamientos es el interés legítimo del editor en proporcionar el generador solicitado y garantizar el funcionamiento y la seguridad del sitio, según el artículo 6, apartado 1, letra f del RGPD.</p>
+
+  <h3>Preferencias en tu navegador</h3>
+  <ul>
+    <li>La cookie <code>site_theme</code> guarda tu elección de tema claro u oscuro durante un año.</li>
+    <li>La clave de almacenamiento local <code>site_language</code> guarda el idioma elegido hasta que borres los datos del sitio.</li>
+  </ul>
+  <p>Estas preferencias sirven únicamente para restaurar tus elecciones. Puedes borrarlas en los ajustes del navegador.</p>
+
+  <h3>Responsable del tratamiento y derechos</h3>
+  {% if privacy_controller %}<p>El responsable del tratamiento es {{ privacy_controller }}.</p>{% endif %}
+  {% if privacy_email %}<p>Para ejercer tus derechos o hacer una consulta, escribe a <a href="mailto:{{ privacy_email }}">{{ privacy_email }}</a>.</p>{% endif %}
+  {% if not privacy_controller or not privacy_email %}
+    <p>Los datos de identificación y contacto para las solicitudes de privacidad están pendientes de completar.</p>
+  {% endif %}
+  <p>En las condiciones previstas por el RGPD, puedes solicitar el acceso, la rectificación, la supresión o la limitación del tratamiento de tus datos, u oponerte al tratamiento. También puedes <a href="https://www.cnil.fr/fr/plaintes">presentar una reclamación ante la CNIL</a>, la autoridad francesa de protección de datos.</p>
+{% endblock %}
